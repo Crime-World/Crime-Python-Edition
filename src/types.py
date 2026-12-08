@@ -15,3 +15,33 @@ class uintz(int):
         if result < 0:
             result = 0
         return uintz(result)
+
+    def __mul__(self, other):
+        result = int.__mul__(self, other)
+        if result < 0:
+            result = 0
+        return uintz(result)
+
+    def __truediv__(self, other):
+        result = int.__truediv__(self, other)
+        if result < 0:
+            result = 0
+        return uintz(result)
+
+    def __floordiv__(self, other):
+        result = int.__floordiv__(self, other)
+        if result < 0:
+            result = 0
+        return uintz(result)
+
+    def __mod__(self, other):
+        result = int.__mod__(self, other)
+        if result < 0:
+            result = 0
+        return uintz(result)
+
+    def __pow__(self, other):
+        result = int.__pow__(self, other)
+        if result < 0:
+            result = 0
+        return uintz(result)

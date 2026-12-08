@@ -2,6 +2,11 @@
 #include <stdlib.h>
 
 int main() {
-    system("./python_binaries-3.15.2/bin/python3.15 src/main.py");
+    printf("Enter your name\n> ");
+    char name[100];
+    scanf("%s", name);
+    char command[200];
+    snprintf(command, sizeof(command), "./python_binaries-3.15.2/python src/main.pyc %s", name);
+    system(command);
     return 0;
 }

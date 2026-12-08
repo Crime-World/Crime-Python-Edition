@@ -1,4 +1,4 @@
-from src.types import uintz
+from crime_types import uintz
 
 class Player:
     def __init__(self, name) -> None:

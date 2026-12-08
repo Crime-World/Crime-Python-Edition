@@ -1,5 +1,5 @@
-from src.player import Player, create_player
-from src.types import uintz
+from player import Player, create_player
+from crime_types import uintz
 
 import sys
 import time

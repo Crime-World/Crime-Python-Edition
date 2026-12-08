@@ -1,4 +1,5 @@
-from player import Player, create_player
+from src.player import Player, create_player
+from src.types import uintz
 
 import sys
 import time
@@ -19,10 +20,11 @@ class Crime:
     def main_menu() -> None:
         clear_screen()
         print("=== CRIME PY EDITION ===")
+        print()
         print("1. Play")
         print("2. Exit")
 
-    def main(self) -> int:
+    def main(self) -> uintz:
         self.main_menu()
         choice = int(input("> "))
         if choice == 1:
@@ -56,7 +58,7 @@ class Crime:
                     print("You have survived for 20 days without getting caught.")
                     print("You win!")
                     time.sleep(5)
-                    return 0
+                    return uintz(0)
                 self.player.display()
                 print("1. Eat")
                 print("2. Sleep")
@@ -104,12 +106,12 @@ class Crime:
         elif choice == 2:
             print("The game will now close...")
             time.sleep(1)
-            return 0
-        return 0
+            return uintz(0)
+        return uintz(0)
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Please enter the name of the player.")
     game: Crime = Crime(sys.argv[1])
-    sys.exit(game.main())
+    sys.exit(int(game.main()))

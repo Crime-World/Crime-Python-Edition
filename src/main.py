@@ -29,6 +29,7 @@ class Crime:
         choice = int(input("> "))
         if choice == 1:
             while True:
+                clear_screen()
                 self.player.hunger -= 5
                 self.player.health -= 2
                 if self.player.wanted:
@@ -36,27 +37,35 @@ class Crime:
                     caught = random.randint(1, 50)
                     if caught == 1:
                         print("You are caught by the police! You lost.")
-                        time.sleep(5)
+                        input("Press any key to continue...")
                         break
                 if self.player.health <= 0:
                     print("You are dead!")
-                    time.sleep(5)
+                    input("Press any key to continue...")
                     break
                 if self.player.hunger <= 0:
                     print("You are dead!")
-                    time.sleep(5)
+                    input("Press any key to continue...")
+                    break
                 if self.player.days_survived == 5 and self.player.wanted:
                     print("You start feeling like you're being watched.")
                     input("Press any key to continue...")
+
                 if self.player.days_survived == 10 and not self.player.wanted:
                     print("You have survived for 10 days without getting caught. You feel safe.")
+                    input("Press any key to continue...")
+
+
                 if self.player.days_survived == 15:
                     print("You have survived for 15 days without getting caught.")
                     if self.player.wanted:
                         print("You are still wanted by the police. Be careful.")
+                    input("Press any key to continue...")
                 if self.player.days_survived == 20:
+
                     print("You have survived for 20 days without getting caught.")
                     print("You win!")
+                    input("Press any key to continue...")
                     time.sleep(5)
                     return uintz(0)
                 self.player.display()

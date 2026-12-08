@@ -112,6 +112,6 @@ class Crime:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Please enter the name of the player.")
-    game: Crime = Crime(sys.argv[1])
+        print("You didn't provide a player name. Defaulting to 'Player'.")
+    game: Crime = Crime(sys.argv[1] if len(sys.argv) >= 2 else "Player")
     sys.exit(int(game.main()))
